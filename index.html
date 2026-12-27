@@ -76,9 +76,9 @@ button{font:inherit;cursor:pointer}
 <div class="s"><img src="extra.webp" alt="صفحات إضافية في الكتاب"></div>
 </div>
 <div class="dots" data-p="1"><i class="on"></i><i></i><i></i></div>
-<div class="price" data-p=".9"><bdi class="now" id="now" dir="ltr">$7.99</bdi><div class="side"><b>184 صفحة</b><br>ملف للهاتف</div></div>
-<span class="till" id="till" data-p=".85">كل حديث بمصدره ورقمه</span>
-<a class="go" id="go" data-p=".75" href="https://muslimexplain.gumroad.com/l/ala-khutah"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7.500 10 12 14.500 16.500 10M4.500 20h15"/></svg><span>احصل على الكتاب</span></a>
+<div class="price" data-p=".9"><bdi class="now" id="now" dir="ltr">$6.99</bdi><div class="side" id="side"><s dir="ltr">$39.99</s><br><b>184 صفحة</b></div></div>
+<span class="till" id="till" data-p=".85">الأسبوع الأول فقط، حتى 3 يناير</span>
+<a class="go" id="go" data-p=".75" href="https://muslimexplain.gumroad.com/l/ala-khutah/WEEK1"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7.500 10 12 14.500 16.500 10M4.500 20h15"/></svg><span>احصل على الكتاب</span></a>
 <p class="fine" data-p=".6">يصلك زر التحميل بعد الدفع مباشرة.<br>الشرح للتعلّم والتطبيق، وليس فتوى.</p>
 </main></div>
 <div id="ld" role="status"><img id="li" alt=""><b>نجهّز لك الكتاب…</b><p>ثانية واحدة</p><i></i><a id="on" href="#">لم يفتح؟ اضغط هنا</a></div>
@@ -125,7 +125,7 @@ const ua=navigator.userAgent,src=/Instagram/i.test(ua)?'instagram':/FBAN|FBAV|FB
 /* Anonymous counter: page opened, button tapped, real browser opened. No names, no addresses, nothing that outlives the visit. Add ?test to a link to stay out of the numbers. */
 let sid='';try{sid=sessionStorage.getItem('sid')||''}catch(e){}if(!sid){sid=Math.random().toString(36).slice(2,12).padEnd(10,'0');try{sessionStorage.setItem('sid',sid)}catch(e){}}
 const test=/[?&]test/.test(location.search),count=ev=>{if(!test)try{navigator.sendBeacon('https://kwakrxgmfydsdrwxwjbo.supabase.co/functions/v1/hit',['deen',ev,src,os,sid].join('|'))}catch(e){}};count('view');
-const shop='https://muslimexplain.gumroad.com/l/ala-khutah?utm_source='+src+'&utm_medium=';
+const shop='https://muslimexplain.gumroad.com/l/ala-khutah/WEEK1?utm_source='+src+'&utm_medium=';
 
 const inApp=/Instagram|FBAN|FBAV|FB_IAB|Threads|Barcelona|musical_ly|BytedanceWebview|TikTok|Snapchat/i.test(ua);
 const web=shop+(inApp?'inapp':'browser'),hop='muslimexplain.github.io/go.html?f='+src+'&s='+sid+(test?'&test':'');/* Gumroad keeps only the page a buyer came from, so the address says where the shop was opened: /?app inside the app, /go.html in the browser. */
@@ -142,6 +142,9 @@ const cover=()=>{if(gone&&!done){away=1;run(false);soon(15000,0)}},back=()=>{if(
 addEventListener('blur',cover);addEventListener('focus',back);document.addEventListener('visibilitychange',()=>document.hidden?cover():back());
 $('on').addEventListener('click',()=>{if(!done)count('inapp');done=1;clearTimeout(lt)});
 addEventListener('pageshow',e=>{if(e.persisted){gone=away=done=0;show2(false)}});
+
+/* The first-week price ends with the Gumroad discount code. */
+if(Date.now()>=Date.UTC(2027,0,4)){$('now').textContent='$39.99';$('side').innerHTML='<b>184 صفحة</b><br>ملف للهاتف';$('till').textContent='كل حديث بمصدره ورقمه'}
 
 /* 4. Share sheet: comes up from below, pull it down to close */
 const url=location.href.split(/[?#]/)[0],u=encodeURIComponent(url),txt=encodeURIComponent('على خُطاه ﷺ: 164 حديثًا بالمعنى والمثال والتطبيق');$('url').textContent=url.replace(/^https?:\/\//,'');
